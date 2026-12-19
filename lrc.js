@@ -48,7 +48,7 @@ var Lrc = (function(){
         line = Parser.trim(lines[i].replace(timeExp, ''));
         timeExp.lastIndex = _last;
         this.lines.push({
-            time: time[1] * 60 * 1000 + time[2] * 1000 + (time[3] || 0) * 10
+            time: time[1] * 60 * 1000 + time[2] * 1000 + parseInt((time[3] || '0').padEnd(3, '0'), 10)
           , originLineNum: i
           , txt: line
         });

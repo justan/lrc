@@ -16,6 +16,14 @@ if (process.argv[2] !== '--child') {
     return [line.time, line.txt];
   }), [[1000, '鹅鹅鹅']]);
 
+  assert.deepStrictEqual(new Lrc('[00:01.50]dua digit').lines.map(function(line) {
+    return [line.time, line.txt];
+  }), [[1500, 'dua digit']]);
+
+  assert.deepStrictEqual(new Lrc('[00:01.123]tiga digit').lines.map(function(line) {
+    return [line.time, line.txt];
+  }), [[1123, 'tiga digit']]);
+
   var events = [];
   var player = new Lrc('[00:01.00][00:05.00]鹅鹅鹅\n[00:03.00]\n[00:07.00]曲项向天歌', function(text) {
     events.push(text);
